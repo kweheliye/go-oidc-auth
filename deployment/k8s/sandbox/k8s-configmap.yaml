@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: go-oidc-auth-config
-  namespace: default
+  namespace: sandbox
 data:
   REDIRECT_URL: "https://pynxbghmk5.execute-api.us-east-1.amazonaws.com/sandbox/callback"
   ISSUER_URL: "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_0MTDczY28"
@@ -12,7 +12,7 @@ apiVersion: v1
 kind: Secret
 metadata:
   name: go-oidc-auth-secrets
-  namespace: default
+  namespace: sandbox
 type: Opaque
 data:
   CLIENT_ID: MW9oanJzcWYycWRqYXA1NGNiYXUxY2F2ajY=      # base64 encoded"
