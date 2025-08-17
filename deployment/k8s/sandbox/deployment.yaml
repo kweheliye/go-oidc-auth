@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: go-oidc-auth
+  namespace: sandbox
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: go-oidc-auth
+  template:
+    metadata:
+      labels:
+        app: go-oidc-auth
+    spec:
+      imagePullSecrets:
+        - name: regcred
+      containers:
+        - name: go-oidc-auth
+          image: kweheliye/go-oidc-auth:latest
+          ports:
+            - containerPort: 8080
+          env:
+            # Load non-sensitive configuration from ConfigMap
+            - name: REDIRECT_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: go-oidc-auth-config
+                  key: REDIRECT_URL
+            - name: ISSUER_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: go-oidc-auth-config
+                  key: ISSUER_URL
+            - name: BASE_PATH
+              valueFrom:
+                configMapKeyRef:
+                  name: go-oidc-auth-config
+                  key: BASE_PATH
+            # Load sensitive configuration from Secret
+            - name: CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: go-oidc-auth-secrets
+                  key: CLIENT_ID
+            - name: CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: go-oidc-auth-secrets
+                  key: CLIENT_SECRET
