@@ -28,9 +28,6 @@ RUN go build -o main .
 # ───────────────────────────────
 FROM alpine:3.19
 
-# Add certificates & timezone
-RUN apk --no-cache add ca-certificates tzdata
-
 # Create non-root user
 RUN adduser -D -g '' appuser
 
@@ -40,7 +37,7 @@ WORKDIR /app
 # Copy binary from builder
 COPY --from=builder /app/main .
 
-# Copy templates (if you use HTML templates)
+# Copy templates
 COPY templates ./templates
 
 # Switch to non-root user

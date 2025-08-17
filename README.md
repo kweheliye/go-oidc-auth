@@ -32,13 +32,13 @@ The application supports configuration through environment variables, which allo
 
 The following environment variables are used to configure the application:
 
-| Variable | Description | Default Value |
-|----------|-------------|---------------|
-| CLIENT_ID | OIDC Client ID | your_client_id |
+| Variable | Description | Default Value      |
+|----------|-------------|--------------------|
+| CLIENT_ID | OIDC Client ID | your_client_id     |
 | CLIENT_SECRET | OIDC Client Secret | your_client_secret |
-| REDIRECT_URL | OIDC Redirect URL | http://localhost:8080/callback |
-| ISSUER_URL | OIDC Issuer URL | https://your-cognito-domain.auth.region.amazoncognito.com/your-user-pool-id |
-| BASE_PATH | Base URL path for the application | / |
+| REDIRECT_URL | OIDC Redirect URL | your_redirect_url  |
+| ISSUER_URL | OIDC Issuer URL | your_oidc_issuer   |
+| BASE_PATH | Base URL path for the application | /                  |
 
 ### Local Development
 
@@ -117,12 +117,12 @@ For Kubernetes deployment, the application uses ConfigMap and Secret resources t
 
 2. Apply the configuration:
    ```bash
-   kubectl apply -f k8s-config.yaml
+   kubectl apply -f k8s-configmap.yaml
    ```
 
 3. Deploy the application:
    ```bash
-   kubectl apply -f deployment.yaml
+   kubectl apply -f k8s-deployment.yaml
    ```
 
 The deployment is configured to automatically load the environment variables from the ConfigMap and Secret.

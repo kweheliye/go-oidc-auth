@@ -75,5 +75,5 @@ func HandleCallback(w http.ResponseWriter, r *http.Request) {
 
 func HandleLogout(w http.ResponseWriter, r *http.Request) {
 	// Clear session/cookies if needed
-	http.Redirect(w, r, config.BasePath, http.StatusFound)
+	http.Redirect(w, r, "/", http.StatusFound)
 }

@@ -1,6 +1,19 @@
 <html>
+<head>
+    <script>
+        // Get the current path (e.g., /sandbox/ or /dev/)
+        let pathParts = window.location.pathname.split('/');
+        // Keep the first non-empty part as the stage
+        let stage = pathParts[1] ? '/' + pathParts[1] + '/' : '/';
+        // Create and append the base tag
+        const base = document.createElement('base');
+        base.href = stage;
+        document.head.appendChild(base);
+        console.log("Base path set to:", base.href);
+    </script>
+</head>
 <body>
     <h1>Welcome to Cognito OIDC Go App</h1>
-    <p><a href="{{.BasePath}}login">Login with Cognito</a></p>
+    <p><a href="login">Login with Cognito</a></p>
 </body>
 </html>
