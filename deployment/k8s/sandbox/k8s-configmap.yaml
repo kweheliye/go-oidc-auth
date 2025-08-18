@@ -7,13 +7,3 @@ data:
   REDIRECT_URL: "https://pynxbghmk5.execute-api.us-east-1.amazonaws.com/sandbox/callback"
   ISSUER_URL: "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_0MTDczY28"
   BASE_PATH: "/sandbox/"
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: go-oidc-auth-secrets
-  namespace: sandbox
-type: Opaque
-data:
-  CLIENT_ID: MW9oanJzcWYycWRqYXA1NGNiYXUxY2F2ajY=      # base64 encoded"
-  CLIENT_SECRET: MWFhZjloMWN2OXFjNTNsamo5ZmZlM2MwZGd0azRoZWhnYmtmaGxvMG5wcG40azd2b3VxMA==  # base64 encoded
